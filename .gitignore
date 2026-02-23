@@ -1,0 +1,25 @@
+# Python Caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+ENV/
+env/
+
+# Environment Variables
+.env
+
+# Large Assets/Data (SRT Pipeline Output)
+faiss_store/tree.json
+faiss_store/embeddings.npy
+faiss_store/index.faiss
+corpus/*.pdf
+faiss_store/*
+# System Files
+.DS_Store
+Thumbs.db
+
+# Visual Artifacts (Optional: Keep if you want them on GitHub, but common to ignore)
+# utils/graphs/Visual/
