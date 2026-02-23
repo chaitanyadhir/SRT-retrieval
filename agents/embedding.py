@@ -122,6 +122,13 @@ class EmbedChunks:
         print(f"[EmbedChunks] Embedding dimension: {dimension}")
 
         # ── 2. Load or create FAISS index ───────────────────────────────
+        if overwrite and os.path.exists(self.store_path):
+            import shutil
+            print(f"[EmbedChunks] Overwrite=True: Wiping existing store directory: {self.store_path}")
+            shutil.rmtree(self.store_path)
+            # Re-ensure directory exists after deletion
+            self._ensure_store_dir()
+
         if not overwrite and os.path.exists(self._index_path):
             print("[EmbedChunks] Existing FAISS index found – appending.")
             index, existing_meta = self._load_existing()

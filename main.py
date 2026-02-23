@@ -39,7 +39,7 @@ class PipelineRequest(BaseModel):
     breakpoint_percentile: float = 75.0
     min_chunk_sentences: int = 2
     max_chunk_sentences: int = 50
-    store_root: str = "."
+    store_root: str = os.path.dirname(os.path.abspath(__file__))
     batch_size: int = 64
     overwrite_embedding: bool = True
     distance_threshold: float = 0.5
